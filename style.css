@@ -676,7 +676,7 @@
         .product-card {
             min-width: 280px;
             max-width: 280px;
-            background: white;
+            background: #f5f0eb;
             border: 2px solid #000;
             border-radius: 8px;
             padding: 25px;
@@ -832,24 +832,24 @@
 
         .carousel-btn {
             position: absolute;
-            top: 50%;
+            top: 55%;
             transform: translateY(-50%);
             width: 50px;
             height: 50px;
             border-radius: 50%;
-            background: white;
-            border: 2px solid #000;
+            background: #f5f0eb;
+            border: 2px solid #f5f0eb;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
             z-index: 20;
             transition: all 0.2s;
+            scale: 2.5;
         }
 
         .carousel-btn:hover {
-            background: #f0f0f0;
-            transform: translateY(-50%) scale(1.05);
+            background: #f5f0eb;
         }
 
         .carousel-btn.left {
