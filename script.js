@@ -79,120 +79,26 @@
             }, 150);
         });
 
-
-          const track = document.getElementById('carouselTrack');
-        const originalCards = Array.from(track.querySelectorAll('.product-card'));
-        const totalOriginalCards = originalCards.length;
+        const cards = document.querySelectorAll('.card-container > div');
+        const leftArrow = document.querySelector('.nav-arrow.left');
+        const rightArrow = document.querySelector('.nav-arrow.right');
         
-        // Clone cards for infinite loop (3 sets before, 3 sets after)
-        const cloneSets = 3;
-        let currentIndex = 0;
-        let actualIndex = 0;
+        const positions = ['card1', 'card2', 'card3', 'card4', 'card5', 'card6', 'card7'];
+        let currentPositions = [0, 1, 2, 3, 4, 5, 6];
 
-        function setupInfiniteCarousel() {
-            // Clone cards before
-            for (let set = 0; set < cloneSets; set++) {
-                for (let i = totalOriginalCards - 1; i >= 0; i--) {
-                    const clone = originalCards[i].cloneNode(true);
-                    clone.classList.add('clone');
-                    track.insertBefore(clone, track.firstChild);
-                }
-            }
-            
-            // Clone cards after
-            for (let set = 0; set < cloneSets; set++) {
-                for (let i = 0; i < totalOriginalCards; i++) {
-                    const clone = originalCards[i].cloneNode(true);
-                    clone.classList.add('clone');
-                    track.appendChild(clone);
-                }
-            }
-            
-            // Set starting position to first original card
-            currentIndex = totalOriginalCards * cloneSets;
-            actualIndex = 0;
-        }
-
-        function getCardWidth() {
-            const card = track.querySelector('.product-card');
-            return card.offsetWidth + 20; // card width + gap
-        }
-
-        function getContainerCenter() {
-            return track.parentElement.offsetWidth / 2;
-        }
-
-        function updateCarousel(animate = true) {
-            const cardWidth = getCardWidth();
-            const containerCenter = getContainerCenter();
-            
-            // Calculate position to center the current card
-            const offset = containerCenter - (cardWidth / 2) - (currentIndex * cardWidth);
-            
-            if (animate) {
-                track.style.transition = 'transform 0.5s cubic-bezier(0.4, 0, 0.2, 1)';
-            } else {
-                track.style.transition = 'none';
-            }
-            
-            track.style.transform = `translateX(${offset}px)`;
-
-            // Update card states
-            const allCards = track.querySelectorAll('.product-card');
-            allCards.forEach((card, index) => {
-                card.classList.remove('center');
-                if (index === currentIndex) {
-                    card.classList.add('center');
-                }
+        function updateCarousel() {
+            cards.forEach((card, index) => {
+                const positionClass = positions[currentPositions[index]];
+                card.className = positionClass;
             });
         }
 
-        function moveCarousel(direction) {
-            currentIndex += direction;
-            actualIndex += direction;
-            
-            updateCarousel(true);
-            
-            // Check for infinite loop reset
-            setTimeout(() => {
-                const allCards = track.querySelectorAll('.product-card');
-                
-                // If we're at a clone at the end, jump to the real card at the beginning
-                if (currentIndex >= totalOriginalCards * (cloneSets + 1)) {
-                    currentIndex = totalOriginalCards * cloneSets;
-                    actualIndex = 0;
-                    updateCarousel(false);
-                }
-                // If we're at a clone at the beginning, jump to the real card at the end
-                else if (currentIndex < totalOriginalCards * cloneSets) {
-                    currentIndex = totalOriginalCards * (cloneSets + 1) - 1;
-                    actualIndex = totalOriginalCards - 1;
-                    updateCarousel(false);
-                }
-            }, 500);
-        }
-
-        // Initialize
-        setupInfiniteCarousel();
-        
-        window.addEventListener('load', () => {
-            updateCarousel(false);
+        leftArrow.addEventListener('click', () => {
+            currentPositions = currentPositions.map(pos => (pos + 1) % 7);
+            updateCarousel();
         });
 
-        // Handle window resize
-        let resizeTimer;
-        window.addEventListener('resize', () => {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(() => {
-                updateCarousel(false);
-            }, 100);
+        rightArrow.addEventListener('click', () => {
+            currentPositions = currentPositions.map(pos => (pos - 1 + 7) % 7);
+            updateCarousel();
         });
-
-        // Keyboard navigation
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'ArrowLeft') moveCarousel(-1);
-            if (e.key === 'ArrowRight') moveCarousel(1);
-        });
-
-        // Initial setup
-        updateCarousel(false);
